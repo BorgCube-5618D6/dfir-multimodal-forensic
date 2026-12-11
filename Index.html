@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<!--
+DFIR Multimodal Forensic Intelligence v4.2
+Copyright (C) 2026 <TU NOMBRE>
+
+Este programa es software libre: puedes redistribuirlo y/o modificarlo bajo los
+términos de la Licencia Pública General GNU publicada por la Free Software
+Foundation, ya sea la versión 3 de la Licencia o (a tu elección) cualquier
+versión posterior.
+
+Se distribuye con la esperanza de que sea útil, pero SIN NINGUNA GARANTÍA; ni
+siquiera la garantía implícita de COMERCIABILIDAD o IDONEIDAD PARA UN FIN
+PARTICULAR. Consulta la Licencia Pública General GNU para más detalles
+(archivo LICENSE o <https://www.gnu.org/licenses/>).
+
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; connect-src 'none'; form-action 'none'">
+<title>DFIR | Multimodal Forensic Intelligence v4.2</title>
+<style>
+:root{--bg:#080b10;--p:#101722;--p2:#151f2c;--line:#263548;--txt:#e8f0f8;--muted:#91a3b8;--cyan:#37d5e8;--blue:#639cff;--amber:#ffbd59;--red:#ff6678;--green:#5cdda8;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.top{position:sticky;top:0;z-index:10;background:#0c121beF;border-bottom:1px solid var(--line);padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.08em}.mark{width:30px;height:30px;border:1px solid var(--cyan);border-radius:9px;display:grid;place-items:center;color:var(--cyan);box-shadow:0 0 20px #37d5e822}.brand small{display:block;color:var(--muted);font-weight:500;letter-spacing:.16em;font-size:9px}.stats{display:flex;gap:18px;color:var(--muted);font:11px var(--mono)}.stats b{color:var(--cyan);font-size:14px}.actions{display:flex;gap:7px;flex-wrap:wrap}.btn{background:var(--p2);border:1px solid var(--line);color:var(--txt);padding:8px 12px;border-radius:7px;font-size:12px}.btn:hover{border-color:var(--cyan)}.btn.primary{background:#12303a;border-color:#237b8b;color:#8beafa}.btn.danger{color:#ff9aa6}.btn:disabled{opacity:.4;cursor:not-allowed}#status{padding:7px 20px;background:#0d141e;border-bottom:1px solid var(--line);color:var(--amber);font:11px var(--mono);min-height:30px}.layout{display:grid;grid-template-columns:270px minmax(350px,1fr) 330px;min-height:calc(100vh - 105px)}.panel{background:var(--p);min-width:0}.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}.ph{padding:14px 16px;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}.scroll{padding:12px;max-height:calc(100vh - 150px);overflow:auto}.center{min-width:0;display:flex;flex-direction:column}.tabs{display:flex;gap:5px;flex-wrap:wrap;padding:10px;border-bottom:1px solid var(--line);background:#0d141e}.tab{background:transparent;border:1px solid transparent;color:var(--muted);border-radius:6px;padding:7px 10px;font:11px var(--mono)}.tab.active{color:var(--cyan);border-color:#236477;background:#102832}.stage{min-height:420px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;background-color:#080c12;background-image:linear-gradient(45deg,#101722 25%,transparent 25%),linear-gradient(-45deg,#101722 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#101722 75%),linear-gradient(-45deg,transparent 75%,#101722 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0}.stage img,.stage video{max-width:96%;max-height:65vh;object-fit:contain}.stage audio{width:min(90%,650px)}.stage canvas{max-width:100%;border:1px solid var(--line);background:#05080c}.placeholder{text-align:center;color:var(--muted);max-width:520px;padding:25px}.placeholder h2{color:var(--txt);font-size:20px;margin:0 0 7px}.viewer-controls{padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#0d141e}.control{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px}.control input{width:85px;accent-color:var(--cyan)}.item{display:flex;gap:9px;align-items:center;padding:10px;border:1px solid transparent;border-radius:7px;margin-bottom:6px;background:#131d29;cursor:pointer}.item.active{border-color:var(--cyan);background:#102832}.item .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.item .meta{color:var(--muted);font:10px var(--mono)}.item .remove{margin-left:auto;border:0;background:none;color:var(--muted)}.card{border:1px solid var(--line);border-radius:8px;padding:11px;margin-bottom:10px;background:#111a25}.card h3{margin:0 0 8px;font-size:10px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}.kv{font:11px/1.65 var(--mono);overflow-wrap:anywhere;color:#c3d1df}.finding{padding:9px 10px;margin:6px 0;border-left:3px solid var(--blue);background:#172334;border-radius:0 6px 6px 0;font-size:11px}.finding.warn{border-color:var(--amber);background:#302718}.finding.err{border-color:var(--red);background:#301c25}.finding.ok{border-color:var(--green);background:#142c27}.finding.info{border-color:var(--blue)}.pill{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:2px 7px;font:10px var(--mono);color:var(--muted)}.metric{display:grid;grid-template-columns:1fr auto;gap:8px;padding:6px 0;border-bottom:1px solid #223042;font-size:11px}.metric b{font:11px var(--mono);color:var(--cyan)}.drop{border:1px dashed #3b6577;border-radius:9px;padding:18px;text-align:center;color:var(--muted);margin-bottom:10px}.drop.drag{background:#102832;border-color:var(--cyan)}.disclaimer{font-size:10px;color:var(--muted);line-height:1.5}.bar{height:6px;background:#263548;border-radius:5px;overflow:hidden;margin-top:5px}.bar span{display:block;height:100%;background:var(--cyan);width:0}.framegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;width:100%}.frame{border:1px solid var(--line);border-radius:6px;padding:5px;background:#101722}.frame img{width:100%;height:85px;object-fit:contain}.frame small{font:10px var(--mono);color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:25px}.footer{padding:10px 18px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}.hidden{display:none!important}#fileInput{display:none}@media(max-width:1050px){.layout{grid-template-columns:230px 1fr}.right{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.right .scroll{max-height:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}}@media(max-width:650px){.layout{display:flex;flex-direction:column}.left,.right{border:0;border-bottom:1px solid var(--line)}.left .scroll{max-height:230px}.stage{min-height:340px}.stats{display:none}.top{position:static}}
+.stage.top-align{justify-content:flex-start}.wide{width:100%;max-width:1000px}.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:8px 0}
+input[type=text],input[type=number],select,textarea{background:#0b111a;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 8px;font-size:12px}textarea{width:100%;min-height:54px;resize:vertical}
+pre.hex{font:11px/1.5 var(--mono);background:#05080c;border:1px solid var(--line);padding:10px;overflow:auto;max-height:46vh;width:100%;margin:0}
+table{border-collapse:collapse;width:100%;font-size:11px}td,th{border-bottom:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.tag{font:9px var(--mono);border:1px solid;border-radius:10px;padding:0 5px;margin-left:5px}.tag.Relevante{color:var(--green)}.tag.Sospechosa{color:var(--amber)}.tag.Descartada{color:var(--muted)}
+#spec{width:100%;height:360px;cursor:crosshair;touch-action:none}.caseline{display:flex;gap:8px;flex-wrap:wrap;padding:8px 20px;border-bottom:1px solid var(--line);background:#0c121b}
+.imgwrap{position:relative;display:inline-block;max-width:96%}.imgwrap img{max-width:100%;display:block}
+
+@media(max-width:650px){.layout>*{width:100%;min-width:0}.caseline input{flex:1;min-width:0}.actions{max-width:100%}}
+#status{overflow-wrap:anywhere}
+
+</style></head>
+<body>
+<header class="top"><div class="brand"><div class="mark">◆</div><div>DFIR <small>MULTIMODAL FORENSIC INTELLIGENCE · v4.2</small></div></div><div class="stats"><span>EVIDENCIAS <b id="countFiles">0</b></span><span>ALERTAS <b id="countFindings">0</b></span><span>BITÁCORA <b id="countLog">0</b></span></div><div class="actions"><button class="btn primary" id="addBtn">＋ EVIDENCIA</button><button class="btn" id="folderBtn">＋ CARPETA</button><button class="btn" id="runAllBtn">▶ ANALIZAR TODO</button><button class="btn" id="htmlBtn">↓ INFORME HTML / PDF</button><button class="btn" id="jsonBtn">↓ JSON FIRMADO</button><button class="btn danger" id="clearBtn">LIMPIAR</button></div></header>
+<input id="fileInput" type="file" multiple hidden><input id="folderInput" type="file" webkitdirectory multiple hidden><input id="logInput" type="file" accept=".csv,.txt" hidden><input id="listInput" type="file" accept=".csv,.txt" hidden><input id="verifyInput" type="file" accept=".json" hidden>
+<div class="caseline"><input type="text" id="caseId" placeholder="Número de caso"><input type="text" id="operator" placeholder="Nombre del examinador"></div>
+<div id="status" role="status" aria-live="polite">Listo. Análisis local: la página tiene bloqueadas las conexiones de red.</div>
+<main class="layout"><aside class="panel left"><div class="ph">EVIDENCIA <span id="queueCount">0</span></div><div class="scroll"><div class="drop">Arrastra archivos aquí</div><select id="tagFilter" style="width:100%;margin-bottom:8px"><option value="">Todas las clasificaciones</option><option>Sin revisar</option><option>Relevante</option><option>Sospechosa</option><option>Descartada</option></select><div id="queue"></div></div></aside>
+<section class="center"><nav class="tabs"><button class="tab active" data-tab="preview">VISOR</button><button class="tab" data-tab="image">IMAGEN</button><button class="tab" data-tab="video">VÍDEO</button><button class="tab" data-tab="audio">AUDIO</button><button class="tab" data-tab="structure">ESTRUCTURA</button><button class="tab" data-tab="hex">HEX / CADENAS</button><button class="tab" data-tab="timeline">CRONOLOGÍA</button><button class="tab" data-tab="custody">CUSTODIA</button></nav><div class="stage" id="stage"></div><div class="viewer-controls" id="viewerControls"><span class="control">ZOOM <input id="zoom" type="range" min="25" max="250" value="100"></span><span class="control">CONTRASTE <input id="contrast" type="range" min="50" max="250" value="100"></span><span class="control">BRILLO <input id="brightness" type="range" min="50" max="200" value="100"></span><button class="btn" id="rotateBtn">↻ ROTAR</button></div></section>
+<aside class="panel right"><div class="ph">ANÁLISIS <span id="riskLabel" class="pill">SIN EXAMEN</span></div><div class="scroll" id="findings"><div class="empty">Selecciona una evidencia.</div></div></aside></main>
+<div class="footer">DFIR v4.2 · Triaje forense local. Los indicadores heurísticos no autentican ni atribuyen por sí solos el origen de un contenido. · Software libre bajo GPL-3.0-or-later, sin garantía.</div>
+<script>
+'use strict';
+/* ---------- Hashes incrementales MD5 / SHA-1 / SHA-256 (se ejecutan en un Worker) ---------- */
+function hashLib(){
+  const rl=(x,n)=>(x<<n)|(x>>>(32-n));
+  const K5=new Int32Array(64);for(let i=0;i<64;i++)K5[i]=Math.floor(Math.abs(Math.sin(i+1))*4294967296)|0;
+  const S5=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21];
+  const K256=new Int32Array(64);{let n=2,i=0;while(i<64){let p=true;for(let d=2;d*d<=n;d++)if(n%d===0){p=false;break}if(p){const c=Math.cbrt(n);K256[i++]=Math.floor((c-Math.floor(c))*4294967296)|0}n++}}
+  function md5(h,v,o,W){for(let i=0;i<16;i++)W[i]=v.getInt32(o+i*4,true);let a=h[0],b=h[1],c=h[2],d=h[3];
+    for(let i=0;i<64;i++){let f,g,r=i>>4;if(r===0){f=(b&c)|(~b&d);g=i}else if(r===1){f=(d&b)|(~d&c);g=(5*i+1)&15}else if(r===2){f=b^c^d;g=(3*i+5)&15}else{f=c^(b|~d);g=(7*i)&15}
+      const t=d;d=c;c=b;b=(b+rl((a+f+K5[i]+W[g])|0,S5[r*4+(i&3)]))|0;a=t}
+    h[0]+=a;h[1]+=b;h[2]+=c;h[3]+=d}
+  function sha1(h,v,o,W){for(let i=0;i<16;i++)W[i]=v.getInt32(o+i*4);for(let i=16;i<80;i++)W[i]=rl(W[i-3]^W[i-8]^W[i-14]^W[i-16],1);let a=h[0],b=h[1],c=h[2],d=h[3],e=h[4];
+    for(let i=0;i<80;i++){let f,k;if(i<20){f=(b&c)|(~b&d);k=0x5A827999}else if(i<40){f=b^c^d;k=0x6ED9EBA1}else if(i<60){f=(b&c)|(b&d)|(c&d);k=0x8F1BBCDC}else{f=b^c^d;k=0xCA62C1D6}
+      const t=(rl(a,5)+f+e+k+W[i])|0;e=d;d=c;c=rl(b,30);b=a;a=t}
+    h[0]+=a;h[1]+=b;h[2]+=c;h[3]+=d;h[4]+=e}
+  function sha256(h,v,o,W){for(let i=0;i<16;i++)W[i]=v.getInt32(o+i*4);for(let i=16;i<64;i++){const x=W[i-15],y=W[i-2];W[i]=(W[i-16]+(rl(x,25)^rl(x,14)^(x>>>3))+W[i-7]+(rl(y,15)^rl(y,13)^(y>>>10)))|0}
+    let a=h[0],b=h[1],c=h[2],d=h[3],e=h[4],f=h[5],g=h[6],q=h[7];
+    for(let i=0;i<64;i++){const t1=(q+(rl(e,26)^rl(e,21)^rl(e,7))+((e&f)^(~e&g))+K256[i]+W[i])|0,t2=((rl(a,30)^rl(a,19)^rl(a,10))+((a&b)^(a&c)^(b&c)))|0;q=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0}
+    h[0]+=a;h[1]+=b;h[2]+=c;h[3]+=d;h[4]+=e;h[5]+=f;h[6]+=g;h[7]+=q}
+  function make(fn,init,little){const h=Int32Array.from(init),W=new Int32Array(80),tail=new Uint8Array(64),tv=new DataView(tail.buffer);let n=0,len=0;
+    return{update(u){len+=u.length;let p=0;if(n){const k=Math.min(64-n,u.length);tail.set(u.subarray(0,k),n);n+=k;p=k;if(n<64)return;fn(h,tv,0,W);n=0}
+        const v=new DataView(u.buffer,u.byteOffset,u.byteLength);for(;p+64<=u.length;p+=64)fn(h,v,p,W);if(p<u.length){tail.set(u.subarray(p));n=u.length-p}},
+      hex(){const total=len,pad=new Uint8Array((total%64<56?56:120)-total%64+8),pv=new DataView(pad.buffer);pad[0]=128;const hi=Math.floor(total/536870912),lo=(total*8)>>>0,e=pad.length-8;
+        if(little){pv.setUint32(e,lo,true);pv.setUint32(e+4,hi,true)}else{pv.setUint32(e,hi);pv.setUint32(e+4,lo)}this.update(pad);
+        const out=new DataView(new ArrayBuffer(h.length*4));h.forEach((x,i)=>out.setInt32(i*4,x,little));return[...new Uint8Array(out.buffer)].map(x=>x.toString(16).padStart(2,'0')).join('')}}}
+  return async function hashFile(file,progress){const a=make(md5,[0x67452301,0xefcdab89,0x98badcfe,0x10325476],true),b=make(sha1,[0x67452301,0xefcdab89,0x98badcfe,0x10325476,0xc3d2e1f0],false),c=make(sha256,[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],false);
+    const CH=4*1024*1024;for(let off=0;off<file.size;off+=CH){const u=new Uint8Array(await file.slice(off,off+CH).arrayBuffer());a.update(u);b.update(u);c.update(u);progress(Math.min(1,(off+CH)/file.size))}
+    return{md5:a.hex(),sha1:b.hex(),sha256:c.hex()}}
+}
+function computeHashes(file,progress){
+  const local=()=>hashLib()(file,progress);
+  return new Promise((res,rej)=>{let w,url;try{url=URL.createObjectURL(new Blob([`const f=(${hashLib})();postMessage({ready:1});onmessage=async e=>{try{postMessage({r:await f(e.data,p=>postMessage({p}))})}catch(x){postMessage({e:x.message})}}`],{type:'text/javascript'}));w=new Worker(url)}catch{local().then(res,rej);return}
+    const end=()=>{clearTimeout(timer);w.terminate();URL.revokeObjectURL(url)};
+    const timer=setTimeout(()=>{end();local().then(res,rej)},15000);
+    w.onmessage=({data})=>{if(data.ready)clearTimeout(timer);else if(data.p!==undefined)progress(data.p);else{end();data.r?res(data.r):rej(Error(data.e))}};
+    w.onerror=()=>{end();local().then(res,rej)};w.postMessage(file)});
+}
+
+/* ---------- Utilidades ---------- */
+const $=id=>document.getElementById(id);
+const S={files:[],selected:null,tab:'preview',rotation:0,lists:[],events:[],logs:new Set(),log:[],keys:null,anchor:null,ctx:null,hex:{offset:0},spec:null};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+const current=()=>S.files.find(x=>x.id===S.selected);
+const say=m=>{$('status').textContent=m};
+const wait=()=>new Promise(r=>setTimeout(r,0));
+const hexs=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const sha256Text=async t=>hexs(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)));
+const read=async(file,a,b)=>new Uint8Array(await file.slice(a,b).arrayBuffer());
+const fmtT=s=>{const c=Math.round(s*100);return`${String(Math.floor(c/6000)).padStart(2,'0')}:${((c%6000)/100).toFixed(2).padStart(5,'0')}`};
+function canon(v){if(Array.isArray(v))return'['+v.map(canon).join(',')+']';if(v&&typeof v==='object')return'{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}';return JSON.stringify(v)??'null'}
+function download(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+
+/* ---------- Bitácora encadenada y firma ---------- */
+let logQueue=Promise.resolve();
+function audit(action,o,details={}){
+  const entry={time:new Date().toISOString(),operator:$('operator').value.trim()||'SIN IDENTIFICAR',caseId:$('caseId').value.trim()||'SIN CASO',action,evidence:o?o.name:null,sha256:o?.hashes?.sha256||null,details:JSON.parse(JSON.stringify(details))};
+  logQueue=logQueue.then(async()=>{entry.seq=S.log.length+1;entry.prev=S.log.at(-1)?.hash||'0'.repeat(64);entry.hash=await sha256Text(canon(entry));S.log.push(entry);$('countLog').textContent=S.log.length;if(S.tab==='custody')renderCustody()}).catch(e=>say('Error en bitácora: '+e.message));
+  return logQueue;
+}
+async function verifyChain(log){let prev='0'.repeat(64);for(let i=0;i<log.length;i++){const{hash,...rest}=log[i];if(rest.seq!==i+1||rest.prev!==prev||await sha256Text(canon(rest))!==hash)return i+1;prev=hash}return 0}
+async function keys(){if(!S.keys){const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']),jwk=await crypto.subtle.exportKey('jwk',k.publicKey);S.keys={...k,jwk,fingerprint:await sha256Text(canon({crv:jwk.crv,kty:jwk.kty,x:jwk.x,y:jwk.y}))}}return S.keys}
+
+/* ---------- Hallazgos ---------- */
+function finding(o,level,category,message,details={}){const i=o.findings.findIndex(f=>f.category===category&&f.message===message),f={level,category,message,details,at:new Date().toISOString()};if(i>=0)o.findings[i]=f;else o.findings.push(f)}
+
+/* ---------- Firmas, metadatos y fin de contenedor ---------- */
+function signature(b){const s=(p,t)=>[...t].every((c,i)=>b[p+i]===c.charCodeAt(0)),a=(...v)=>v.every((x,i)=>b[i]===x);if(a(255,216,255))return'JPEG';if(a(137,80,78,71))return'PNG';if(s(0,'GIF8'))return'GIF';if(s(0,'RIFF')&&s(8,'WEBP'))return'WEBP';if(s(0,'RIFF')&&s(8,'WAVE'))return'WAV';if(s(0,'RIFF')&&s(8,'AVI '))return'AVI';if(s(0,'ID3')||a(255,251)||a(255,250)||a(255,243)||a(255,242))return'MP3';if(s(0,'OggS'))return'OGG';if(s(0,'fLaC'))return'FLAC';if(s(4,'ftyp')&&/^(heic|heix|hevc|hevx|heim|heis|mif1|msf1|avif|avis)$/.test(String.fromCharCode(...b.subarray(8,12))))return'HEIF/AVIF';if(s(4,'ftyp'))return'ISO-BMFF (MP4/MOV)';if(a(26,69,223,163))return'MKV/WEBM';if(s(0,'%PDF'))return'PDF';if(s(0,'PK\x03\x04'))return'ZIP/OOXML';if(s(0,'MZ'))return'PE/EXE';return'NO IDENTIFICADA'}
+function mimeMatches(m,k){return(m.startsWith('image/')&&['JPEG','PNG','GIF','WEBP','HEIF/AVIF'].includes(k))||(m.startsWith('video/')&&['ISO-BMFF (MP4/MOV)','MKV/WEBM','AVI','OGG'].includes(k))||(m.startsWith('audio/')&&['WAV','MP3','OGG','FLAC','ISO-BMFF (MP4/MOV)','MKV/WEBM'].includes(k))||!/^(image|video|audio)\//.test(m)}
+function mediaKind(o){if(['JPEG','PNG','GIF','WEBP','HEIF/AVIF'].includes(o.kind))return'image';if(['WAV','MP3','FLAC'].includes(o.kind))return'audio';const m=o.mime.split('/')[0];if(['image','video','audio'].includes(m))return m;return['ISO-BMFF (MP4/MOV)','MKV/WEBM','AVI'].includes(o.kind)?'video':o.kind==='OGG'?'audio':'other'}
+function readExif(b){try{let p=2;while(p+10<b.length&&b[p]===255){const marker=b[p+1],len=(b[p+2]<<8)|b[p+3];if(marker===218)break;
+  if(marker===225&&String.fromCharCode(...b.subarray(p+4,p+10))==='Exif\0\0'){const t=p+10,le=b[t]===73,dv=new DataView(b.buffer,b.byteOffset,b.byteLength),u16=o=>dv.getUint16(o,le),u32=o=>dv.getUint32(o,le),out={},tags={271:'Make',272:'Model',305:'Software',306:'DateTime',36867:'DateTimeOriginal',36868:'DateTimeDigitized',36880:'OffsetTime',36881:'OffsetTimeOriginal'};
+    const ifd=(off,depth)=>{if(depth>2||off+2>b.length)return;const n=Math.min(u16(off),256);for(let i=0;i<n;i++){const e=off+2+i*12;if(e+12>b.length)break;const tag=u16(e),type=u16(e+2),count=u32(e+4);if(tag===34665){ifd(t+u32(e+8),depth+1);continue}if(!tags[tag]||type!==2||count<1||count>512)continue;const pos=count>4?t+u32(e+8):e+8;if(pos+count<=b.length)out[tags[tag]]=new TextDecoder().decode(b.subarray(pos,pos+count)).replace(/\0[\s\S]*$/,'')}};
+    ifd(t+u32(t+4),0);return Object.keys(out).length?out:null}p+=2+len}return null}catch{return null}}
+/* Recorre la estructura real del formato y devuelve el byte donde termina; null si no se puede determinar. */
+async function containerEnd(file,kind){
+  const size=file.size;
+  if(kind==='PNG'){let p=8;while(p+12<=size){const h=await read(file,p,p+8),len=new DataView(h.buffer).getUint32(0),type=String.fromCharCode(...h.subarray(4,8));p+=12+len;if(type==='IEND')return p<=size?p:null}return null}
+  if(kind==='WAV'||kind==='WEBP'||kind==='AVI'){let h=await read(file,0,12);if(h.length<12)return null;let n=new DataView(h.buffer).getUint32(4,true)+8;if(n>size)return null;n+=n%2&&size>n?1:0;
+    /* AVI OpenDML (más de 1-2 GB): varios bloques RIFF 'AVIX' consecutivos */
+    while(kind==='AVI'&&n+12<=size){h=await read(file,n,n+12);if(String.fromCharCode(...h.subarray(0,4))!=='RIFF'||String.fromCharCode(...h.subarray(8,12))!=='AVIX')break;const len=new DataView(h.buffer).getUint32(4,true)+8;if(n+len>size)return null;n+=len+(len%2&&size>n+len?1:0)}return n}
+  if(kind==='ISO-BMFF (MP4/MOV)'||kind==='HEIF/AVIF'){let p=0,guard=0;while(p+8<=size){if(guard++>=200000)return null;const h=await read(file,p,p+16),v=new DataView(h.buffer);let len=v.getUint32(0),min=8;const type=String.fromCharCode(...h.subarray(4,8));if(!/^[\x20-\x7e]{4}$/.test(type))return p;
+      if(len===1){min=16;len=h.length>=16?Number(v.getBigUint64(8)):0}else if(len===0)return size;
+      /* una caja conocida que no cabe significa archivo incompleto, no datos añadidos */
+      if(len<min||p+len>size)return /^(ftyp|moov|mdat|moof|mfra|meta|free|skip|wide|uuid|udta|sidx|styp|pdin)$/.test(type)?null:p||null;p+=len}return p}
+  if(kind==='JPEG'){const CH=1<<20;let buf=new Uint8Array(0),base=0;
+    const at=async i=>{if(i>=size)return-1;if(i<base||i>=base+buf.length){base=i;buf=await read(file,i,i+CH)}return buf[i-base]};
+    let p=2;while(p<size){if(await at(p)!==255)return null;let m=await at(p+1);while(m===255){p++;m=await at(p+1)}if(m===217)return p+2;if(m===1||(m>=208&&m<=216)){p+=2;continue}
+      const len=(await at(p+2))*256+(await at(p+3));if(len<2)return null;p+=2+len;
+      if(m===218){while(p<size){if(p<base||p>=base+buf.length)await at(p);const j=buf.indexOf(255,p-base);if(j<0){p=base+buf.length;continue}p=base+j;const n=await at(p+1);if(n===0||(n>=208&&n<=215))p+=2;else if(n===255)p++;else break}}}
+    return null}
+  return null;
+}
+async function mp4Created(file){let p=0,end=file.size,guard=0;while(p+8<=end&&guard++<2000){const h=await read(file,p,p+16),v=new DataView(h.buffer);let len=v.getUint32(0),hl=8;const type=String.fromCharCode(...h.subarray(4,8));if(h.length<8)return null;if(len===1){if(h.length<16)return null;len=Number(v.getBigUint64(8));hl=16}else if(len===0)len=end-p;if(len<hl)return null;
+    if(type==='moov'){end=p+len;p+=hl;continue}
+    if(type==='mvhd'){const d=await read(file,p+hl,p+hl+12),dv=new DataView(d.buffer);if(d.length<(d[0]===1?12:8))return null;const secs=d[0]===1?Number(dv.getBigUint64(4)):dv.getUint32(4);const date=new Date((secs-2082844800)*1000);return secs>2082844800&&date.getUTCFullYear()<=9999?date.toISOString():null}
+    p+=len}return null}
+async function inspectMetadata(o){
+  if(o.kind==='JPEG'){const ex=readExif(await read(o.file,0,Math.min(o.size,1<<20)));if(ex){o.metadata.exif=ex;finding(o,'info','METADATOS','Se extrajeron campos EXIF disponibles.',ex);if(ex.Software)finding(o,'warn','METADATOS','EXIF declara software: '+ex.Software+'. No demuestra por sí solo manipulación ni generación por IA.')}else finding(o,'info','METADATOS','Sin EXIF legible: puede haberse eliminado o no existir.')}
+  if(o.kind==='ISO-BMFF (MP4/MOV)'){const c=await mp4Created(o.file);if(c){o.metadata.containerCreated=c;finding(o,'info','METADATOS','El contenedor declara fecha de creación: '+c)}}
+  const end=await containerEnd(o.file,o.kind);o.analysis.containerEnd=end;
+  if(end!==null&&end<o.size)finding(o,'warn','ESTRUCTURA','Hay datos después del final lógico del '+o.kind+'. Algunos teléfonos añaden ahí miniaturas o segundas imágenes legítimas; revisar en HEX.',{offset:end,bytes:o.size-end});
+  else if(end===null&&['JPEG','PNG','WAV','WEBP','AVI','ISO-BMFF (MP4/MOV)','HEIF/AVIF'].includes(o.kind))finding(o,'warn','ESTRUCTURA','No se pudo recorrer la estructura hasta su final: archivo truncado, dañado o variante no contemplada.');
+}
+
+/* ---------- Listas de hashes (se leen en flujo: no se cargan completas en memoria) ---------- */
+async function matchList(list,targets){
+  const want=new Map();for(const o of targets)if(o.hashes)for(const h of Object.values(o.hashes))(want.get(h)||want.set(h,[]).get(h)).push(o);
+  if(!want.size)return 0;const found=new Set(),reader=list.file.stream().getReader(),dec=new TextDecoder();let rest='';
+  for(;;){const{value,done}=await reader.read();const text=rest+(done?'':dec.decode(value,{stream:true}));let cut=text.length;if(!done){while(cut>0&&/[0-9a-f]/i.test(text[cut-1]))cut--}
+    for(const m of text.slice(0,cut).matchAll(/\b(?:[0-9a-f]{64}|[0-9a-f]{40}|[0-9a-f]{32})\b/gi)){for(const o of want.get(m[0].toLowerCase())||[])found.add(o)}
+    rest=text.slice(cut);if(done)break}
+  for(const o of found){finding(o,list.type==='alert'?'err':'ok','HASHSET',(list.type==='alert'?'COINCIDE con lista de alerta: ':'Coincide con lista de archivos conocidos: ')+list.name);await audit('COINCIDENCIA_HASH',o,{list:list.name,type:list.type,listSha256:list.sha256})}
+  return found.size;
+}
+/* ---------- Escaneo de contenido, búsqueda y cadenas ---------- */
+const SIGS=[['ZIP',[80,75,3,4]],['PDF',[37,80,68,70,45]],['PE',[77,90]],['RAR',[82,97,114,33,26,7]],['7Z',[55,122,188,175,39,28]],['PNG',[137,80,78,71,13,10,26,10]],['JPEG',[255,216,255,224]],['JPEG',[255,216,255,225]]];
+async function chunks(file,overlap,fn){const CH=4*1024*1024;for(let off=0;off<file.size;off+=CH){const b=await read(file,off,off+CH+overlap);if(await fn(b,off,Math.min(CH,file.size-off))===false)return;say(`Leyendo ${Math.round(Math.min(1,(off+CH)/file.size)*100)} %…`);await wait()}}
+async function deepScan(o){
+  say('Escaneando '+o.name+' …');const counts=new Float64Array(256),hits=[],firsts=new Uint8Array(256);SIGS.forEach(s=>firsts[s[1][0]]=1);
+  await chunks(o.file,16,async(b,off,lim)=>{for(let i=0;i<lim;i++){const c=b[i];counts[c]++;if(!firsts[c]||off+i===0||hits.length>=200)continue;
+    for(const[name,sig]of SIGS){if(sig[0]!==c||!sig.every((v,k)=>b[i+k]===v))continue;
+      if(name==='PE'){const h=await read(o.file,off+i+60,off+i+64);if(h.length<4)continue;const e=new DataView(h.buffer).getUint32(0,true);if(e<64||e>4096)continue;const pe=await read(o.file,off+i+e,off+i+e+4);if(!(pe[0]===80&&pe[1]===69&&!pe[2]&&!pe[3]))continue}
+      hits.push({type:name,offset:off+i})}}});
+  let entropy=0;for(const c of counts)if(c){const p=c/o.size;entropy-=p*Math.log2(p)}
+  o.analysis.structure={entropyBitsPerByte:entropy,embeddedSignatures:hits};
+  finding(o,'info','ESTRUCTURA','Entropía global calculada (la compresión y el cifrado dan valores altos).',{entropyBitsPerByte:entropy});
+  if(hits.length)finding(o,'warn','ESTRUCTURA','Firmas de archivo en el interior. Revisar offsets; pueden ser datos legítimos (miniaturas, miembros de un ZIP).',{total:hits.length,primeras:hits.slice(0,20)});
+  else finding(o,'ok','ESTRUCTURA','Sin firmas embebidas entre las contempladas.');
+  await audit('ESCANEO_ESTRUCTURA',o,{entropy,signatures:hits.length});say('Escaneo completado.');
+}
+async function searchFile(o,query,mode){
+  const enc=c=>mode==='utf16'?Array.from({length:c.length},(_,i)=>c.charCodeAt(i)).flatMap(x=>[x&255,x>>8]):[...new TextEncoder().encode(c)];
+  let units;/* cada posición admite una o varias secuencias de bytes (minúscula / mayúscula) */
+  if(mode==='hex'){const h=query.replace(/0x|\\x|[\s,]/gi,'');if(!/^([0-9a-f]{2})+$/i.test(h))throw Error('Hex no válido');units=h.match(/../g).map(x=>[[parseInt(x,16)]])}
+  else units=[...query.normalize('NFC')].map(c=>[...new Set([c,c.toLowerCase(),c.toUpperCase()])].map(enc));
+  const longest=units.reduce((n,u)=>n+Math.max(...u.map(x=>x.length)),0);
+  if(!longest||longest>256)throw Error('Escribe entre 1 y 256 bytes');
+  const hits=[],first=new Uint8Array(256);units[0].forEach(x=>first[x[0]]=1);
+  await chunks(o.file,longest-1,(b,off,lim)=>{for(let i=0;i<lim;i++){if(!first[b[i]])continue;let p=i,ok=true;for(const u of units){const m=u.find(x=>x.every((v,k)=>b[p+k]===v));if(!m){ok=false;break}p+=m.length}if(ok){hits.push(off+i);if(hits.length>=500)return false}}});
+  await audit('BUSQUEDA',o,{query,mode,hits:hits.length});return hits;
+}
+async function extractStrings(o,min=6){
+  const out=[];let a='',aStart=0,pend=0;const w=[{s:'',start:0},{s:'',start:0}];
+  const OKC=/[A-Za-z0-9 áéíóúüñÁÉÍÓÚÜÑ¿¡.,;:_\-\/\\]/,
+    push=(enc,off,s)=>{if(enc==='UTF16'){let i=0,j=s.length;while(i<j&&!OKC.test(s[i]))i++;while(j>i&&!OKC.test(s[j-1]))j--;off+=i*2;s=s.slice(i,j);let n=0;for(const ch of s)if(OKC.test(ch))n++;if(n<s.length*.6)return}
+      if(s.length>=min&&out.length<50000)out.push(`${off.toString(16).padStart(8,'0')}\t${enc}\t${s}`)};
+  let prev=-1;
+  await chunks(o.file,0,(b,off)=>{for(let i=0;i<b.length;i++){const c=b[i],p=off+i,pr=c>=32&&c<127;
+      let u8=false;if(pend){if(c>=128&&c<192){a+=String.fromCharCode(((pend&31)<<6)|(c&63));u8=true;if(a.length>=2000){push('UTF-8',aStart,a);a=''}}else{push('UTF-8',aStart,a);a=''}pend=0}
+      if(!u8){if(pr){if(!a)aStart=p;a+=String.fromCharCode(c);if(a.length>=2000){push('UTF-8',aStart,a);a=''}}else if(c===194||c===195){if(!a)aStart=p;pend=c}else{push('UTF-8',aStart,a);a=''}}
+      if(p>0){const u=w[(p-1)&1];if(c===0&&((prev>=32&&prev<127)||prev>=160)){if(!u.s)u.start=p-1;u.s+=String.fromCharCode(prev);if(u.s.length>=2000){push('UTF16',u.start,u.s);u.s=''}}else{push('UTF16',u.start,u.s);u.s=''}}
+      prev=c}
+    return out.length<50000});
+  push('UTF-8',aStart,a);w.forEach(u=>push('UTF16',u.start,u.s));
+  await audit('EXTRACCION_CADENAS',o,{count:out.length,minLength:min});return out;
+}
+
+/* ---------- Imagen ---------- */
+async function loadImage(url){const img=new Image();img.src=url;await img.decode();return img}
+const IMG_NOTES={ela:'ELA: diferencias tras recomprimir a JPEG 90. No es concluyente en PNG, capturas ni imágenes ya recomprimidas.',noise:'Residuo local de alta frecuencia. Textura, enfoque y compresión también producen variaciones.',edge:'Contornos Sobel, solo para inspección visual.',chroma:'Cb/Cr amplificado. Los artefactos de color pueden venir de compresión o edición.',clone:'Bloques de 16 px idénticos tras cuantizar, en posiciones separadas (se omiten zonas planas). No detecta copias rotadas, escaladas ni desalineadas con la rejilla de origen.'};
+async function imageTest(o,mode){
+  const img=await loadImage(o.url),scale=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const c=canvas.getContext('2d',{willReadFrequently:true});c.drawImage(img,0,0,w,h);
+  const src=c.getImageData(0,0,w,h),d=src.data,out=c.createImageData(w,h),p=out.data,gray=new Float32Array(w*h),cl=x=>Math.max(0,Math.min(255,x));let extra='';
+  for(let i=0;i<w*h;i++)gray[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+  for(let i=3;i<p.length;i+=4)p[i]=255;
+  if(mode==='ela'){const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.90)),u=URL.createObjectURL(blob),re=await loadImage(u);const t=document.createElement('canvas');t.width=w;t.height=h;const tc=t.getContext('2d',{willReadFrequently:true});tc.drawImage(re,0,0);URL.revokeObjectURL(u);const q=tc.getImageData(0,0,w,h).data;for(let i=0;i<d.length;i+=4)for(let k=0;k<3;k++)p[i+k]=cl(Math.abs(d[i+k]-q[i+k])*12)}
+  else if(mode==='noise'||mode==='edge'){for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;let v;if(mode==='noise')v=Math.abs(gray[i]-(gray[i-1]+gray[i+1]+gray[i-w]+gray[i+w])/4)*5;else{const A=gray[i-w-1],B=gray[i-w],C=gray[i-w+1],D=gray[i-1],F=gray[i+1],G=gray[i+w-1],H=gray[i+w],I=gray[i+w+1];v=Math.hypot(-A+C-2*D+2*F-G+I,-A-2*B-C+G+2*H+I)}p[i*4]=p[i*4+1]=p[i*4+2]=cl(v)}}
+  else if(mode==='chroma'){for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2];p[i]=cl(128+3*(.5*r-.4187*g-.0813*b));p[i+1]=128;p[i+2]=cl(128+3*(-.1687*r-.3313*g+.5*b))}}
+  if(mode==='clone'){const B=16,seen=new Map(),matches=[];for(let y=0;y+B<=h;y+=B)for(let x=0;x+B<=w;x+=B){let key='',s=0,s2=0;for(let yy=0;yy<B;yy+=2)for(let xx=0;xx<B;xx+=2){const v=gray[(y+yy)*w+x+xx];s+=v;s2+=v*v;key+=String.fromCharCode(48+(v>>3))}if(s2/64-(s/64)**2<40)continue;const old=seen.get(key);if(!old)seen.set(key,[x,y]);else if(Math.abs(old[0]-x)>B*2||Math.abs(old[1]-y)>B*2)matches.push([...old,x,y])}
+    c.strokeStyle='#ff526e';c.lineWidth=2;matches.slice(0,150).forEach(([a,b,x,y])=>{c.strokeRect(a,b,B,B);c.strokeRect(x,y,B,B)});extra=' Coincidencias: '+matches.length+'.';finding(o,matches.length?'warn':'info','IMAGEN','Búsqueda exploratoria de bloques repetidos.',{matches:matches.length})}
+  else{c.putImageData(out,0,0);finding(o,'info','IMAGEN','Prueba visual ejecutada: '+mode.toUpperCase()+'.',{width:w,height:h,scale})}
+  o.captures[mode]=thumb(canvas,900);await audit('PRUEBA_IMAGEN',o,{mode,width:w,height:h});
+  return{canvas,note:IMG_NOTES[mode]+extra+' Resolución de trabajo: '+w+'×'+h+'.'};
+}
+function thumb(source,max=640){const sw=source.naturalWidth||source.videoWidth||source.width,sh=source.naturalHeight||source.videoHeight||source.height,k=Math.min(1,max/Math.max(sw,sh)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(sw*k));c.height=Math.max(1,Math.round(sh*k));c.getContext('2d').drawImage(source,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}
+
+/* ---------- Vídeo ---------- */
+function once(el,ev,ms=15000){return new Promise((res,rej)=>{const t=setTimeout(()=>fin(Error('Tiempo de espera agotado')),ms),ok=()=>fin(),bad=()=>fin(Error('El navegador no puede decodificar este códec o contenedor'));function fin(e){clearTimeout(t);el.removeEventListener(ev,ok);el.removeEventListener('error',bad);e?rej(e):res()}el.addEventListener(ev,ok);el.addEventListener('error',bad)})}
+async function sampleVideo(o,count){
+  const v=document.createElement('video');v.muted=true;v.preload='auto';const ready=once(v,'loadeddata');v.src=o.url;
+  try{await ready;const dur=v.duration;if(!Number.isFinite(dur)||dur<=0)throw Error('Duración no disponible');if(!v.videoWidth)throw Error('Sin pista de vídeo decodificable');
+    const c=document.createElement('canvas'),k=Math.min(1,480/v.videoWidth);c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);const ctx=c.getContext('2d',{willReadFrequently:true}),frames=[];
+    for(let i=0;i<count;i++){const t=dur*(i+.5)/count,s=once(v,'seeked');v.currentTime=t;await s;ctx.drawImage(v,0,0,c.width,c.height);const d=ctx.getImageData(0,0,c.width,c.height).data;let sum=0;for(let p=0;p<d.length;p+=16)sum+=.299*d[p]+.587*d[p+1]+.114*d[p+2];frames.push({time:t,avgLuma:sum/(d.length/16),data:c.toDataURL('image/jpeg',.82)})}
+    o.frames=frames;o.analysis.video={duration:dur,width:v.videoWidth,height:v.videoHeight,sampled:count,frames:frames.map(({time,avgLuma})=>({time,avgLuma}))};
+    finding(o,'info','VÍDEO','Muestreo temporal completado.',{frames:count,duration:dur});
+    if(frames.some((f,i)=>i&&Math.abs(f.avgLuma-frames[i-1].avgLuma)>65))finding(o,'warn','VÍDEO','Saltos altos de luminancia entre muestras (pueden ser cortes de escena o cambios de luz).');
+    await audit('MUESTREO_VIDEO',o,{count});
+  }finally{v.removeAttribute('src');v.load()}
+}
+
+/* ---------- Audio: lectura por tramos (WAV PCM) o decodificación completa ---------- */
+async function audioSource(o){
+  if(o.audio)return o.audio;
+  if(o.kind==='WAV'){let p=12,fmt=null;while(p+8<=o.size){const h=await read(o.file,p,p+8),id=String.fromCharCode(...h.subarray(0,4)),len=new DataView(h.buffer).getUint32(4,true);
+      if(id==='fmt '){const f=await read(o.file,p+8,p+8+Math.min(len,40)),v=new DataView(f.buffer);let code=v.getUint16(0,true);if(code===65534&&f.length>=26)code=v.getUint16(24,true);fmt={code,channels:v.getUint16(2,true),rate:v.getUint32(4,true),align:v.getUint16(12,true),bits:v.getUint16(14,true)}}
+      if(id==='data'&&fmt&&fmt.align>0&&fmt.channels>0&&((fmt.code===1&&[8,16,24,32].includes(fmt.bits))||(fmt.code===3&&fmt.bits===32))){const start=p+8,n=Math.floor(Math.min(len,o.size-start)/fmt.align),B=fmt.bits;
+        return o.audio={rate:fmt.rate,channels:fmt.channels,length:n,decoder:'WAV PCM por tramos (sin remuestreo)',async get(a,count,c=0){const b=await read(o.file,start+a*fmt.align,start+Math.min(n,a+count)*fmt.align),v=new DataView(b.buffer),out=new Float32Array(Math.floor(b.length/fmt.align));
+          for(let i=0;i<out.length;i++){const q=i*fmt.align+c*(B/8);out[i]=fmt.code===3?v.getFloat32(q,true):B===16?v.getInt16(q,true)/32768:B===8?(b[q]-128)/128:B===24?((b[q]|b[q+1]<<8|b[q+2]<<16)<<8>>8)/8388608:v.getInt32(q,true)/2147483648}return out}}}
+      p+=8+len+(len&1)}}
+  if(o.size>256*1024*1024)throw Error('Supera 256 MB. Conviértelo a WAV PCM (copia derivada) para analizarlo por tramos.');
+  const ctx=new AudioContext();try{const a=await ctx.decodeAudioData(await o.file.arrayBuffer()),data=Array.from({length:a.numberOfChannels},(_,i)=>a.getChannelData(i));
+    return o.audio={rate:a.sampleRate,channels:a.numberOfChannels,length:a.length,decoder:'Decodificador del navegador (puede remuestrear a '+a.sampleRate+' Hz)',async get(s,n,c=0){return data[c].subarray(s,s+n)}}}finally{ctx.close()}
+}
+function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+  for(let len=1;len<n;len<<=1){const ang=-Math.PI/len,wr=Math.cos(ang),wi=Math.sin(ang);for(let i=0;i<n;i+=len<<1){let ur=1,ui=0;for(let k=0;k<len;k++){const a=i+k,b=a+len,tr=ur*re[b]-ui*im[b],ti=ur*im[b]+ui*re[b];re[b]=re[a]-tr;im[b]=im[a]-ti;re[a]+=tr;im[a]+=ti;const t=ur*wr-ui*wi;ui=ur*wi+ui*wr;ur=t}}}}
+async function spectrogram(o,t0,t1,channel=0){
+  const a=await audioSource(o),N=2048,W=1000,H=360,c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d'),img=ctx.createImageData(W,H),s0=Math.floor(t0*a.rate),span=Math.max(N,Math.floor((t1-t0)*a.rate)),hop=span/W;
+  const win=Float64Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/(N-1))),re=new Float64Array(N),im=new Float64Array(N);
+  for(let x=0;x<W;x++){const mags=new Float64Array(N/2),from=s0+Math.floor(x*hop),reps=Math.max(1,Math.ceil(hop/(N/2))),start=Math.max(0,Math.min(a.length-N,from)),block=await a.get(start,Math.ceil(hop)+N,channel),last=Math.max(0,block.length-N);
+    /* ventanas con 50 % de solapamiento: ninguna muestra del intervalo queda fuera */
+    for(let r=0;r<reps;r++){const at=Math.min(last,r*(N/2));im.fill(0);for(let i=0;i<N;i++)re[i]=(block[at+i]||0)*win[i];fft(re,im);for(let k=0;k<N/2;k++)mags[k]=Math.max(mags[k],Math.hypot(re[k],im[k]))}
+    for(let y=0;y<H;y++){const k0=Math.floor((H-1-y)/H*(N/2)),k1=Math.max(k0+1,Math.floor((H-y)/H*(N/2)));let mag=0;for(let k=k0;k<k1;k++)mag=Math.max(mag,mags[k]);const db=20*Math.log10(mag/(N/4)+1e-9),v=Math.max(0,Math.min(1,(db+110)/100)),j=(y*W+x)*4;img.data[j]=255*Math.min(1,Math.max(0,v*2-.7));img.data[j+1]=255*Math.min(1,Math.max(0,v*1.8-.5)+(v>.85?.4:0));img.data[j+2]=255*Math.min(1,v<.5?v*1.6:1.6-v*1.6);img.data[j+3]=255}
+    if(x%10===0){say('Espectrograma '+Math.round(x/10)+' %');await wait()}}
+  ctx.putImageData(img,0,0);say('Espectrograma listo.');return c;
+}
+async function analyzeAudio(o){
+  const a=await audioSource(o),n=a.length;if(!n)throw Error('El audio no contiene muestras');const sr=a.rate,step=Math.max(1,Math.floor(sr*.02)),CH=step*500,db=x=>20*Math.log10(Math.max(x,1e-9));
+  const st=Array.from({length:a.channels},()=>({peak:0,clip:0,sum:0,silent:0,frames:0}));let identical=a.channels>1;
+  for(let off=0;off<n;off+=CH){let first=null;
+    for(let c=0;c<a.channels;c++){const s=await a.get(off,CH,c),m=st[c];if(!c)first=s;else if(identical&&!s.every((v,i)=>v===first[i]))identical=false;
+      for(let i=0;i<s.length;i+=step){const end=Math.min(s.length,i+step);let e=0;for(let j=i;j<end;j++){const v=Math.abs(s[j]);if(v>m.peak)m.peak=v;if(v>=.999)m.clip++;e+=v*v}m.sum+=e;m.frames++;if(Math.sqrt(e/(end-i))<.003)m.silent++}}
+    say('Analizando señal '+Math.round(Math.min(1,(off+CH)/n)*100)+' %');await wait()}
+  const perChannel=st.map((m,c)=>({channel:c+1,peakDb:db(m.peak),rmsDb:db(Math.sqrt(m.sum/n)),clippingRatio:m.clip/n,silenceRatio:m.silent/(m.frames||1)}));
+  o.analysis.audio={duration:n/sr,sampleRate:sr,channels:a.channels,decoder:a.decoder,identicalChannels:a.channels>1?identical:null,perChannel};
+  finding(o,'info','AUDIO','Análisis descriptivo de señal completado en todos los canales.',o.analysis.audio);
+  for(const c of perChannel)if(c.clippingRatio>.001)finding(o,'warn','AUDIO','Clipping digital en el canal '+c.channel+'.',{ratio:c.clippingRatio});
+  const levels=perChannel.map(c=>c.rmsDb);if(Math.max(...levels)-Math.min(...levels)>20)finding(o,'warn','AUDIO','Diferencia de nivel mayor de 20 dB entre canales: escuchar y revisar cada canal.',{rmsDb:levels});
+  if(identical)finding(o,'info','AUDIO','Todos los canales son idénticos. Es habitual en mono duplicado; no indica manipulación ni síntesis.');
+  for(let c=0;c<Math.min(a.channels,8);c++)o.captures['spectrogram_c'+(c+1)]=(await spectrogram(o,0,n/sr,c)).toDataURL('image/jpeg',.85);
+  await audit('ANALISIS_AUDIO',o,{duration:n/sr,channels:a.channels});
+}
+/* ---------- Ingesta ---------- */
+let ingestQueue=Promise.resolve();
+const ingest=files=>ingestQueue=ingestQueue.then(()=>doIngest(files)).catch(e=>say('Error: '+e.message));
+async function doIngest(files){
+  const had=!!current();
+  for(const file of files){
+    const o={id:uid(),file,name:file.webkitRelativePath||file.name,size:file.size,mime:file.type||'desconocido',modified:new Date(file.lastModified),url:URL.createObjectURL(file),hashes:null,kind:'',findings:[],metadata:{},analysis:{},frames:[],captures:{},notes:[],tag:'Sin revisar',ingested:new Date().toISOString()};
+    S.files.push(o);if(!S.selected)S.selected=o.id;renderQueue();
+    try{o.kind=signature(await read(file,0,32));
+      o.hashes=await computeHashes(file,p=>say(`Calculando hashes de ${o.name}: ${Math.round(p*100)} %`));
+      finding(o,'ok','CUSTODIA','MD5, SHA-1 y SHA-256 calculados.',o.hashes);
+      await audit('INGESTA',o,{size:o.size,lastModified:o.modified.toISOString(),...o.hashes});
+      finding(o,o.kind==='NO IDENTIFICADA'?'warn':'info','ESTRUCTURA',o.kind==='NO IDENTIFICADA'?'Firma binaria no reconocida.':'Firma binaria detectada: '+o.kind+'.');
+      if(!file.size)finding(o,'err','ESTRUCTURA','Archivo vacío.');
+      if(file.type&&o.kind!=='NO IDENTIFICADA'&&!mimeMatches(file.type,o.kind))finding(o,'warn','ESTRUCTURA','El tipo declarado no corresponde con la firma.',{mime:file.type,signature:o.kind});
+      for(const l of S.lists)await matchList(l,[o]);await inspectMetadata(o);
+    }catch(e){finding(o,'err','INGESTA','Error durante la ingesta: '+e.message);await audit('ERROR_INGESTA',o,{error:e.message})}
+    renderQueue();
+  }
+  if(!had&&S.selected)select(S.selected,false);else if(S.tab==='timeline'||S.tab==='custody')renderTab();say(files.length+' archivo(s) incorporado(s). Los originales no se modifican.'+(!$('caseId').value.trim()||!$('operator').value.trim()?' AVISO: caso u operador vacío; la bitácora registra "SIN CASO"/"SIN IDENTIFICAR" para estas entradas.':''));
+}
+/* ---------- Render ---------- */
+function renderQueue(){
+  const filter=$('tagFilter').value,list=S.files.filter(o=>!filter||o.tag===filter);
+  $('queue').innerHTML=list.length?list.map(o=>`<div class="item ${o.id===S.selected?'active':''}" data-id="${esc(o.id)}"><span>${{image:'▧',video:'▶',audio:'♫',other:'▤'}[mediaKind(o)]}</span><div style="min-width:0;flex:1"><div class="name" title="${esc(o.name)}">${esc(o.name)}</div><div class="meta">${(o.size/1048576).toFixed(2)} MB · ${o.findings.filter(f=>f.level==='warn'||f.level==='err').length} alertas${o.tag!=='Sin revisar'?`<span class="tag ${esc(o.tag)}">${esc(o.tag)}</span>`:''}</div></div><button class="remove" data-remove="${esc(o.id)}" title="Retirar">×</button></div>`).join(''):'<div class="empty">Sin evidencia.</div>';
+  $('countFiles').textContent=$('queueCount').textContent=S.files.length;$('countFindings').textContent=S.files.reduce((n,f)=>n+f.findings.filter(x=>x.level==='warn'||x.level==='err').length,0);
+}
+function select(id,log=true){const changed=S.selected!==id;S.selected=id;S.rotation=0;S.anchor=null;S.hex.offset=0;S.spec=null;renderQueue();renderTab();renderSide();if(log&&changed)audit('SELECCION',current())}
+function stopMedia(){$('stage').querySelectorAll('video,audio').forEach(el=>{el.pause();el.removeAttribute('src');el.load()})}
+function switchTab(t){S.tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));renderTab()}
+const msg=t=>`<div class="placeholder">${t}</div>`;
+const CODEC_HELP='El navegador no puede decodificar este archivo. Genera una copia de trabajo fuera de la herramienta, por ejemplo <code>ffmpeg -i original.dav -c copy copia.mp4</code> (o recodifica si falla), ingrésala y anota que es un derivado. Hashes, HEX y cadenas sí funcionan sobre el original.';
+function renderTab(){
+  const o=current(),st=$('stage');stopMedia();st.className='stage';
+  $('viewerControls').classList.toggle('hidden',S.tab!=='preview');
+  if(S.tab==='timeline'){st.classList.add('top-align');renderTimeline();return}
+  if(S.tab==='custody'){st.classList.add('top-align');renderCustody();return}
+  if(!o){st.innerHTML=msg('<h2>◆ FORENSIC WORKSPACE</h2>Escribe caso y operador, luego ingresa evidencia.');return}
+  const kind=mediaKind(o);
+  if(S.tab==='preview'){
+    if(kind==='image'){st.innerHTML=`<img id="media" src="${o.url}" alt="evidencia" title="Clic para anclar una nota">`;$('media').onclick=e=>{const m=e.target;const k=Math.min(m.clientWidth/m.naturalWidth,m.clientHeight/m.naturalHeight),x=Math.round((e.offsetX-(m.clientWidth-m.naturalWidth*k)/2)/k),y=Math.round((e.offsetY-(m.clientHeight-m.naturalHeight*k)/2)/k);if(!(x>=0&&y>=0&&x<=m.naturalWidth&&y<=m.naturalHeight))return;S.anchor={type:'xy',x,y};renderSide()};$('media').onerror=e=>{if(e.target.isConnected)st.innerHTML=msg('El navegador no puede mostrar este formato de imagen (frecuente con HEIC). Hashes, HEX y cadenas sí funcionan sobre el original.')}}
+    else if(kind==='video'||kind==='audio')st.innerHTML=`<${kind} id="media" src="${o.url}" controls playsinline></${kind}>`;
+    else st.innerHTML=msg(`<h2>${esc(o.kind)}</h2>${esc(o.name)}<br>Sin vista previa. Usa HEX / CADENAS.`);
+    const m=$('media');if(m&&kind!=='image')m.onerror=e=>{if(e.target.isConnected)st.innerHTML=msg(CODEC_HELP)};applyView();return}
+  if(S.tab==='image'){if(kind!=='image'){st.innerHTML=msg('No es una imagen.');return}
+    st.innerHTML=`<div class="row">${[['ela','ELA'],['noise','RESIDUO LOCAL'],['edge','BORDES'],['chroma','CROMINANCIA'],['clone','BLOQUES REPETIDOS']].map(([k,l])=>`<button class="btn" data-img="${k}">${l}</button>`).join('')}</div><div id="imgOut"></div><div id="imgNote" class="disclaimer">Cada prueba se calcula sobre una copia de trabajo.</div>`;
+    st.querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>task(async()=>{const r=await imageTest(o,b.dataset.img);if(current()!==o||S.tab!=='image')return;r.canvas.style.maxHeight='60vh';$('imgOut').replaceChildren(r.canvas);$('imgNote').textContent=r.note;renderSide()}));return}
+  if(S.tab==='video'){if(kind!=='video'){st.innerHTML=msg('No es un vídeo.');return}
+    st.innerHTML=`<video id="media" src="${o.url}" controls playsinline style="max-height:40vh"></video><div class="row"><select id="frameCount"><option>6</option><option selected>12</option><option>24</option><option>48</option></select><button class="btn primary" id="sample">EXTRAER FOTOGRAMAS</button></div><div id="frames" class="framegrid"></div>`;
+    const draw=()=>{$('frames').innerHTML=o.frames.map(f=>`<div class="frame" data-t="${f.time}"><img src="${f.data}"><small>${fmtT(f.time)} · L ${f.avgLuma.toFixed(1)}</small></div>`).join('')};draw();
+    $('frames').onclick=e=>{const f=e.target.closest('[data-t]');if(f)$('media').currentTime=+f.dataset.t};
+    $('media').onerror=e=>{if(e.target.isConnected)st.innerHTML=msg(CODEC_HELP)};
+    $('sample').onclick=()=>task(async()=>{await sampleVideo(o,+$('frameCount').value);if(current()===o&&S.tab==='video'){draw();renderSide()}});return}
+  if(S.tab==='audio'){if(kind!=='audio'&&kind!=='video'){st.innerHTML=msg('El archivo no tiene audio.');return}
+    st.innerHTML=`<div class="wide"><audio id="media" src="${o.url}" controls style="width:100%"></audio><div class="row"><button class="btn primary" id="audioRun">ANALIZAR Y VER ESPECTROGRAMA</button><button class="btn" id="specReset">VER TODO</button><select id="specCh"></select><span id="specInfo" class="pill">arrastra para ampliar · clic para posicionar y anclar nota</span></div><canvas id="spec" width="1000" height="360"></canvas><div id="audioMetrics"></div></div>`;
+    $('audioRun').onclick=()=>task(async()=>{await analyzeAudio(o);if(current()===o&&S.tab==='audio'){fillCh();await drawSpec(o,0,o.analysis.audio.duration);renderSide()}});
+    const fillCh=()=>{if(o.audio&&$('specCh'))$('specCh').innerHTML=Array.from({length:o.audio.channels},(_,i)=>`<option value="${i}">Canal ${i+1}</option>`).join('')};fillCh();
+    $('specCh').onchange=()=>o.audio&&task(()=>drawSpec(o,S.spec?.t0??0,S.spec?.t1??o.audio.length/o.audio.rate));
+    $('specReset').onclick=()=>o.audio&&task(()=>drawSpec(o,0,o.audio.length/o.audio.rate));
+    const cv=$('spec');let down=null;
+    const pos=e=>{const r=cv.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}};
+    const tAt=x=>S.spec.t0+x*(S.spec.t1-S.spec.t0);
+    cv.onpointerdown=e=>{if(S.spec){down=pos(e).x;cv.setPointerCapture(e.pointerId)}};
+    cv.onpointermove=e=>{if(!S.spec)return;const p=pos(e);$('specInfo').textContent=`${fmtT(tAt(p.x))} · ${Math.round((1-p.y)*o.audio.rate/2)} Hz`};
+    cv.onpointerup=e=>{if(down===null||!S.spec)return;const x=pos(e).x,a=Math.min(down,x),b=Math.max(down,x);down=null;if(b-a>.01){const t0=tAt(a),t1=tAt(b);task(()=>drawSpec(o,t0,t1))}else{const t=tAt(x);$('media').currentTime=t;S.anchor={type:'time',t};renderSide()}};
+    return}
+  st.classList.add('top-align');
+  if(S.tab==='structure'){const s=o.analysis.structure,end=o.analysis.containerEnd;
+    st.innerHTML=`<div class="wide"><div class="card"><h3>HUELLAS Y TIPO</h3><div class="kv">MD5: ${esc(o.hashes?.md5)}<br>SHA-1: ${esc(o.hashes?.sha1)}<br>SHA-256: ${esc(o.hashes?.sha256)}<br>Firma: ${esc(o.kind)} · MIME: ${esc(o.mime)} · ${o.size} bytes</div></div>
+    ${end!=null&&end<o.size?`<div class="finding warn">${o.size-end} bytes después del final lógico (offset ${end}). <button class="btn" data-go="${end}">VER EN HEX</button> <button class="btn" data-carve="${end}">EXTRAER</button></div>`:''}
+    <button class="btn primary" id="scan">ESCANEAR ARCHIVO COMPLETO</button>${s?`<p>Entropía: ${s.entropyBitsPerByte.toFixed(4)} bits/byte</p><table><tr><th>Firma</th><th>Offset</th><th></th></tr>${s.embeddedSignatures.map(h=>`<tr><td>${esc(h.type)}</td><td>${h.offset} (0x${h.offset.toString(16)})</td><td><button class="btn" data-go="${h.offset}">HEX</button> <button class="btn" data-carve="${h.offset}">EXTRAER DESDE AQUÍ</button></td></tr>`).join('')}</table>`:''}</div>`;
+    $('scan').onclick=()=>task(async()=>{await deepScan(o);if(current()===o&&S.tab==='structure')renderTab();renderSide()});
+    st.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.hex.offset=+b.dataset.go;switchTab('hex')});
+    st.querySelectorAll('[data-carve]').forEach(b=>b.onclick=()=>task(async()=>{const off=+b.dataset.carve,blob=o.file.slice(off),h=await computeHashes(blob,()=>{});download(`extraido_${off}_${h.sha256.slice(0,12)}.bin`,blob);await audit('EXTRACCION',o,{offset:off,bytes:blob.size,sha256Derivado:h.sha256});say('Extraído desde el offset '+off+'. Es un recorte hasta el final del archivo, no una reconstrucción.')}));return}
+  if(S.tab==='hex'){
+    st.innerHTML=`<div class="wide"><div class="row"><button class="btn" id="prev">◀</button><input type="text" id="goto" placeholder="offset (123 o 0x7B)" size="18"><button class="btn" id="go">IR</button><button class="btn" id="next">▶</button></div><pre class="hex" id="hexView"></pre><div class="row"><input type="text" id="q" placeholder="buscar…" size="24"><select id="qm"><option value="ascii">Texto (UTF-8)</option><option value="utf16">UTF-16LE</option><option value="hex">Bytes hex</option></select><button class="btn primary" id="find">BUSCAR</button><button class="btn" id="strings">EXPORTAR CADENAS</button></div><div id="hits" class="kv"></div></div>`;
+    const show=async()=>{const at=Math.max(0,Math.min(Math.floor(S.hex.offset),o.size-1)),off=S.hex.offset=at-at%16,b=await read(o.file,off,off+512);let t='';for(let i=0;i<b.length;i+=16){const r=[...b.subarray(i,i+16)];t+=(off+i).toString(16).padStart(10,'0')+'  '+r.map(x=>x.toString(16).padStart(2,'0')).join(' ').padEnd(48)+' '+r.map(x=>x>=32&&x<127?String.fromCharCode(x):'.').join('')+'\n'}if($('hexView'))$('hexView').textContent=t};show();
+    $('prev').onclick=()=>{S.hex.offset-=512;show()};$('next').onclick=()=>{S.hex.offset+=512;show()};$('go').onclick=()=>{S.hex.offset=Number($('goto').value)||0;show()};
+    $('find').onclick=()=>task(async()=>{const hits=await searchFile(o,$('q').value,$('qm').value);if(current()!==o||S.tab!=='hex')return;$('hits').innerHTML=`<p>${hits.length}${hits.length===500?'+':''} coincidencia(s)</p>`+hits.map(h=>`<button class="btn" data-h="${h}">0x${h.toString(16)}</button>`).join(' ');say('Búsqueda terminada.')});
+    $('hits').onclick=e=>{const b=e.target.closest('[data-h]');if(b){S.hex.offset=+b.dataset.h;show()}};
+    $('strings').onclick=()=>task(async()=>{const s=await extractStrings(o);download('cadenas_'+o.hashes.sha256.slice(0,12)+'.tsv',new Blob(['offset_hex\tcodificacion\tcadena\n'+s.join('\n')]));say(s.length+' cadenas exportadas'+(s.length>=50000?' (límite alcanzado).':'.'))});}
+}
+async function drawSpec(o,t0,t1){const c=await spectrogram(o,t0,t1,+($('specCh')?.value||0)),cv=$('spec');if(!cv||current()!==o)return;S.spec={t0,t1};const x=cv.getContext('2d');x.drawImage(c,0,0);x.fillStyle='#e8f0f8';x.font='12px monospace';x.fillText(Math.round(o.audio.rate/2)+' Hz',6,14);x.fillText(fmtT(t0),6,354);x.fillText(fmtT(t1),930,354);
+  $('audioMetrics').innerHTML=o.analysis.audio?Object.entries(o.analysis.audio).filter(([k])=>k!=='perChannel').map(([k,v])=>`<div class="metric"><span>${esc(k)}</span><b>${typeof v==='number'?+v.toFixed(4):esc(v??'—')}</b></div>`).join('')+`<table><tr>${Object.keys(o.analysis.audio.perChannel[0]).map(k=>`<th>${esc(k)}</th>`).join('')}</tr>${o.analysis.audio.perChannel.map(c=>`<tr>${Object.values(c).map(v=>`<td>${+v.toFixed(4)}</td>`).join('')}</tr>`).join('')}</table>`:''}
+const anchorLabel=a=>!a?'archivo completo':a.type==='time'?'segundo '+fmtT(a.t):`píxel (${a.x}, ${a.y})`;
+function currentAnchor(o){const m=$('media');if(m&&(m.tagName==='VIDEO'||m.tagName==='AUDIO')&&m.currentTime>0)return{type:'time',t:m.currentTime};return S.anchor}
+async function addNote(o,text){
+  const a=currentAnchor(o),n={id:uid(),time:new Date().toISOString(),operator:$('operator').value.trim()||'SIN IDENTIFICAR',anchor:a,text,capture:null},m=$('media');
+  try{if(a?.type==='time'&&m?.tagName==='VIDEO'&&m.videoWidth)n.capture=thumb(m);
+    if(a?.type==='xy'){const img=await loadImage(o.url),c=document.createElement('canvas'),R=240;c.width=c.height=R*2;const x=c.getContext('2d');x.drawImage(img,a.x-R,a.y-R,R*2,R*2,0,0,R*2,R*2);x.strokeStyle='#ff3355';x.lineWidth=3;x.beginPath();x.arc(R,R,22,0,7);x.stroke();n.capture=c.toDataURL('image/jpeg',.85)}}catch{}
+  o.notes.push(n);S.anchor=null;await audit('NOTA',o,{anchor:a,text});renderSide();
+}
+function renderSide(){
+  const o=current(),el=$('findings');if(!o){el.innerHTML='<div class="empty">Selecciona una evidencia.</div>';$('riskLabel').textContent='SIN EXAMEN';return}
+  const alerts=o.findings.filter(f=>f.level==='warn'||f.level==='err').length;$('riskLabel').textContent=alerts+' ALERTAS';
+  const draft=$('noteText')?.dataset.id===o.id?$('noteText').value:'';
+  el.innerHTML=`<div class="card"><h3>CLASIFICACIÓN</h3><select id="tag">${['Sin revisar','Relevante','Sospechosa','Descartada'].map(t=>`<option ${t===o.tag?'selected':''}>${t}</option>`).join('')}</select></div>
+  <div class="card"><h3>NOTAS</h3><div class="disclaimer">Ancla: ${esc(anchorLabel(S.anchor))}. En vídeo y audio se usa el segundo actual; en imagen, haz clic en el visor.</div><textarea id="noteText" data-id="${esc(o.id)}"></textarea><button class="btn primary" id="addNote">AÑADIR NOTA</button>${o.notes.map(n=>`<div class="finding" ${n.anchor?.type==='time'?`data-t="${n.anchor.t}" style="cursor:pointer"`:''}><b>${esc(anchorLabel(n.anchor))}</b> · ${esc(n.operator)}<br>${esc(n.text)}</div>`).join('')}</div>
+  <div class="card"><h3>HASHES</h3><div class="kv">MD5 ${esc(o.hashes?.md5||'…')}<br>SHA-1 ${esc(o.hashes?.sha1||'…')}<br>SHA-256 ${esc(o.hashes?.sha256||'…')}</div><div class="row"><button class="btn" id="verify">RE-VERIFICAR INTEGRIDAD</button></div></div>
+  <div class="card"><h3>HALLAZGOS</h3>${o.findings.map(f=>`<div class="finding ${f.level}"><b>${esc(f.level.toUpperCase())} · ${esc(f.category)}</b><br>${esc(f.message)}${Object.keys(f.details||{}).length?`<details><summary>Detalles</summary><pre class="kv">${esc(JSON.stringify(f.details,null,2))}</pre></details>`:''}</div>`).join('')}<p class="disclaimer">La ausencia de alertas no prueba autenticidad.</p></div>`;
+  $('noteText').value=draft;
+  $('tag').onchange=async e=>{const from=o.tag;o.tag=e.target.value;await audit('ETIQUETA',o,{from,to:o.tag});renderQueue()};
+  $('addNote').onclick=()=>{const t=$('noteText').value.trim();if(t){$('noteText').value='';addNote(o,t)}};
+  el.querySelectorAll('[data-t]').forEach(d=>d.onclick=()=>{let m=$('media');if(!m&&['video','audio'].includes(mediaKind(o))){switchTab('preview');m=$('media')}if(m){const t=+d.dataset.t;if(m.tagName==='IMG')return;if(m.readyState>=1)m.currentTime=t;else m.addEventListener('loadedmetadata',()=>{m.currentTime=t},{once:true})}});
+  $('verify').onclick=()=>task(async()=>{if(!o.hashes){say('No hay hashes de ingesta con los que comparar.');return}const h=await computeHashes(o.file,p=>say('Verificando '+Math.round(p*100)+' %')),ok=h.sha256===o.hashes?.sha256&&h.md5===o.hashes?.md5&&h.sha1===o.hashes?.sha1;finding(o,ok?'ok':'err','CUSTODIA',ok?'Re-verificación: los hashes coinciden con los de la ingesta.':'Re-verificación FALLIDA: los hashes no coinciden.');await audit('VERIFICACION',o,{ok});renderSide();say(ok?'Integridad verificada.':'¡Los hashes NO coinciden!')});
+}
+/* ---------- Cronología multifuente ---------- */
+const OFFSET_RE=/^(Z|[+-](0\d|1[0-4]):?[0-5]\d)$/;
+const zone=()=>S.tz||DEFAULT_TZ;
+function validZone(z){if(OFFSET_RE.test(z))return true;if(!/^[A-Za-z]+(\/[A-Za-z0-9_+-]+)*$/.test(z))return false;try{new Intl.DateTimeFormat('en-US',{timeZone:z});return true}catch{return false}}
+const TZ_LIST=[
+['America/Mexico_City','México · Centro (CDMX, Guadalajara…)'],['America/Merida','México · Mérida'],['America/Monterrey','México · Monterrey'],['America/Matamoros','México · Matamoros (frontera)'],['America/Chihuahua','México · Chihuahua'],['America/Ciudad_Juarez','México · Ciudad Juárez (frontera)'],['America/Ojinaga','México · Ojinaga (frontera)'],['America/Mazatlan','México · Pacífico (Sinaloa, BCS…)'],['America/Bahia_Banderas','México · Bahía de Banderas'],['America/Hermosillo','México · Sonora'],['America/Tijuana','México · Baja California'],['America/Cancun','México · Quintana Roo'],
+['America/Guatemala','Guatemala'],['America/Belize','Belice'],['America/El_Salvador','El Salvador'],['America/Tegucigalpa','Honduras'],['America/Managua','Nicaragua'],['America/Costa_Rica','Costa Rica'],['America/Panama','Panamá'],
+['America/Havana','Cuba'],['America/Santo_Domingo','República Dominicana'],['America/Port-au-Prince','Haití'],['America/Puerto_Rico','Puerto Rico'],['America/Jamaica','Jamaica'],
+['America/Bogota','Colombia'],['America/Caracas','Venezuela'],['America/Guyana','Guyana'],['America/Paramaribo','Surinam'],['America/Cayenne','Guayana Francesa'],['America/Guayaquil','Ecuador'],['Pacific/Galapagos','Ecuador · Galápagos'],['America/Lima','Perú'],['America/La_Paz','Bolivia'],['America/Asuncion','Paraguay'],['America/Montevideo','Uruguay'],
+['America/Argentina/Buenos_Aires','Argentina'],['America/Santiago','Chile'],['America/Punta_Arenas','Chile · Magallanes'],['Pacific/Easter','Chile · Isla de Pascua'],
+['America/Sao_Paulo','Brasil · Brasilia'],['America/Manaus','Brasil · Amazonas'],['America/Cuiaba','Brasil · Mato Grosso'],['America/Campo_Grande','Brasil · Mato Grosso do Sul'],['America/Porto_Velho','Brasil · Rondônia'],['America/Rio_Branco','Brasil · Acre'],['America/Belem','Brasil · Pará'],['America/Fortaleza','Brasil · Ceará'],['America/Recife','Brasil · Pernambuco'],['America/Bahia','Brasil · Bahía'],['America/Noronha','Brasil · Fernando de Noronha'],
+['-06:00','Desfase fijo −06:00'],['-05:00','Desfase fijo −05:00'],['Z','UTC']];
+const TZ_OK=TZ_LIST.filter(([z])=>validZone(z));
+const DEFAULT_TZ=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;if(z&&validZone(z))return z}catch{}return'America/Mexico_City'})();
+function zoneOffset(ms,fmt){const p=Object.fromEntries(fmt.formatToParts(new Date(ms)).map(x=>[x.type,+x.value]));return Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute,p.second)-Math.floor(ms/1000)*1000}
+/* Convierte "AAAA-MM-DD HH:MM[:SS]" (hora local sin zona) a UTC con las reglas vigentes en esa fecha. */
+function localDate(text,z){
+  const m=/^(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d)(?::(\d\d)(?:\.(\d+))?)?$/.exec(text);if(!m)return null;
+  const [y,mo,d,h,mi,se]=m.slice(1,7).map(x=>+(x||0)),naive=Date.UTC(y,mo-1,d,h,mi,se,+((m[7]||'')+'000').slice(0,3)),chk=new Date(naive);
+  if(chk.getUTCFullYear()!==y||chk.getUTCMonth()!==mo-1||chk.getUTCDate()!==d||chk.getUTCHours()!==h||chk.getUTCMinutes()!==mi)return null;
+  if(OFFSET_RE.test(z)){const o=z==='Z'?0:(z[0]==='-'?-1:1)*(+z.slice(1,3)*60+ +z.slice(-2))*60000;return{date:new Date(naive-o),note:''}}
+  const fmt=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});
+  const offs=[...new Set([zoneOffset(naive-864e5,fmt),zoneOffset(naive+864e5,fmt)])],ok=offs.filter(o=>zoneOffset(naive-o,fmt)===o).map(o=>naive-o).sort((a,b)=>a-b);
+  if(!ok.length)return{date:new Date(naive-offs[0]),note:'; hora inexistente por cambio de horario'};
+  return{date:new Date(ok[0]),note:ok.length>1?'; hora ambigua por cambio de horario, se toma la primera':''};
+}
+function exifDate(v,off){const m=/^(\d{4}):(\d\d):(\d\d) (\d\d:\d\d:\d\d)/.exec(v||'');if(!m)return null;const known=OFFSET_RE.test((off||'').trim()),r=localDate(`${m[1]}-${m[2]}-${m[3]}T${m[4]}`,known?off.trim():zone());return r&&{...r,known}}
+function timelineData(){
+  const ev=[],issues=[];
+  for(const o of S.files){ev.push({t:o.modified,source:'Sistema de archivos',item:o.name,text:'Última modificación declarada'});
+    const x=o.metadata.exif,ex=x&&exifDate(x.DateTimeOriginal,x.OffsetTimeOriginal),cap=ex&&ex.date;
+    if(cap){const known=ex.known;ev.push({t:cap,source:'EXIF',item:o.name,text:'Captura declarada'+(known?'':` (sin zona: se asume ${zone()}${ex.note})`)});
+      if(cap-o.modified>60000)issues.push(`${o.name}: la captura EXIF es posterior a la última modificación del archivo${known?'':' (revisar zona horaria asumida)'}.`);if(cap>Date.now())issues.push(`${o.name}: la captura EXIF está en el futuro.`)}
+    const cc=o.metadata.containerCreated&&new Date(o.metadata.containerCreated);
+    if(cc){ev.push({t:cc,source:'Contenedor MP4/MOV',item:o.name,text:'Creación declarada'});if(cc-o.modified>60000)issues.push(`${o.name}: la creación del contenedor es posterior a la última modificación.`);if(cc>Date.now())issues.push(`${o.name}: el contenedor declara una fecha futura.`)}}
+  ev.push(...S.events);ev.sort((a,b)=>a.t-b.t);return{ev,issues};
+}
+function parseCSV(text){const rows=[];let row=[],cell='',q=false;const sep=(text.split('\n')[0].match(/;/g)||[]).length>(text.split('\n')[0].match(/,/g)||[]).length?';':',';
+  for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}else if(c==='"')q=true;else if(c===sep){row.push(cell);cell=''}else if(c==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell=''}else cell+=c}
+  if(cell||row.length){row.push(cell);rows.push(row)}return rows}
+async function importLog(file){
+  const rows=parseCSV(await file.text());let ok=0,bad=0;
+  const h=await computeHashes(file,()=>{});if(S.logs.has(h.sha256)){say('Ese log ya fue importado; no se duplican eventos.');return}
+  for(const[ts='',source='',...rest]of rows){const v=ts.trim().replace(' ','T');if(!v)continue;
+    const m=/^(.*?)\s?(Z|[+-]\d\d:?\d\d)$/i.exec(v),r=localDate(m?m[1]:v,m?m[2].toUpperCase():zone());
+    if(!r||isNaN(r.date)){bad++;continue}S.events.push({t:r.date,source:source||file.name,item:file.name,text:rest.join(' ')+(m?'':` (sin zona: se asumió ${zone()}${r.note})`)});ok++}
+  if(ok)S.logs.add(h.sha256);
+  await audit('IMPORTA_LOG',null,{file:file.name,sha256:h.sha256,events:ok,rejected:bad,assumedZone:zone()});renderTimeline();say(`${ok} eventos importados; ${bad} filas sin fecha ISO válida omitidas.`);
+}
+function renderTimeline(){
+  const{ev,issues}=timelineData();
+  $('stage').innerHTML=`<div class="wide"><div class="row"><label class="control">Zona para fechas sin zona <input type="text" id="tz" list="tzs" size="22" value="${esc(zone())}" style="width:auto"><datalist id="tzs">${TZ_OK.map(([z,l])=>`<option value="${z}">${l}</option>`).join('')}</datalist></label><button class="btn primary" id="logBtn">IMPORTAR LOG CSV</button><span class="disclaimer">columnas: fecha ISO, fuente, descripción</span></div>${issues.map(i=>`<div class="finding warn">${esc(i)}</div>`).join('')}<table><tr><th>UTC</th><th>Fuente</th><th>Elemento</th><th>Evento</th></tr>${ev.map(e=>`<tr><td>${esc(e.t.toISOString())}</td><td>${esc(e.source)}</td><td>${esc(e.item)}</td><td>${esc(e.text)}</td></tr>`).join('')}</table></div>`;
+  $('tz').onchange=e=>{const z=e.target.value.trim();if(validZone(z)){S.tz=z;audit('ZONA_HORARIA',null,{zone:z})}else say('Zona no válida. Usa un nombre como America/Mexico_City o un desfase como -06:00.');renderTimeline()};$('logBtn').onclick=()=>$('logInput').click();
+}
+/* ---------- Custodia, listas e informes ---------- */
+function renderCustody(){
+  $('stage').innerHTML=`<div class="wide"><div class="card"><h3>LISTAS DE HASHES (NSRL exportada, listas propias)</h3><div class="row"><button class="btn" data-list="alert">CARGAR LISTA DE ALERTA</button><button class="btn" data-list="known">CARGAR LISTA DE CONOCIDOS</button><button class="btn" id="hashExport">EXPORTAR HASHES DE LA EVIDENCIA (CSV)</button></div><div class="kv">${S.lists.map(l=>`${l.type==='alert'?'ALERTA':'CONOCIDOS'}: ${esc(l.name)}`).join('<br>')||'Ninguna cargada.'}</div><p class="disclaimer">TXT o CSV con MD5, SHA-1 o SHA-256. La herramienta no hace consultas en línea.</p></div>
+  <div class="card"><h3>VERIFICAR UN INFORME JSON</h3><button class="btn" id="verifyBtn">ELEGIR INFORME</button><div id="verifyOut" class="kv"></div></div>
+  <div class="card"><h3>BITÁCORA ENCADENADA (${S.log.length})</h3><p class="disclaimer">Cada entrada incluye el hash de la anterior. Detecta ediciones, pero no impide rehacer toda la cadena: anota fuera de esta herramienta el SHA-256 del informe y la huella de la clave.</p><table><tr><th>#</th><th>UTC</th><th>Operador</th><th>Acción</th><th>Evidencia</th><th>Hash</th></tr>${S.log.slice().reverse().slice(0,300).map(e=>`<tr><td>${e.seq}</td><td>${esc(e.time)}</td><td>${esc(e.operator)}</td><td>${esc(e.action)}</td><td>${esc(e.evidence||'—')}</td><td>${e.hash.slice(0,12)}…</td></tr>`).join('')}</table></div></div>`;
+  $('stage').querySelectorAll('[data-list]').forEach(b=>b.onclick=()=>{S.listType=b.dataset.list;$('listInput').click()});
+  $('hashExport').onclick=async()=>{download('hashes.csv',new Blob(['md5,sha1,sha256,size,name\n'+S.files.filter(o=>o.hashes).map(o=>[o.hashes.md5,o.hashes.sha1,o.hashes.sha256,o.size,'"'+o.name.replace(/"/g,'""').replace(/^[=+\-@]/,"'$&")+'"'].join(',')).join('\n')]));await audit('EXPORTA_HASHES',null)};
+  $('verifyBtn').onclick=()=>$('verifyInput').click();
+}
+async function loadList(file){const l={file,name:file.name,type:S.listType,sha256:(await computeHashes(file,p=>say('Leyendo lista '+Math.round(p*100)+' %'))).sha256};S.lists.push(l);await audit('CARGA_LISTA',null,{name:l.name,type:l.type,sha256:l.sha256});const n=await matchList(l,S.files);renderQueue();renderSide();if(S.tab==='custody')renderCustody();say(`Lista cargada. Coincidencias: ${n}.`)}
+async function verifyReport(file){
+  let out;try{const{signature:sig,...body}=JSON.parse(await file.text()),pub=await crypto.subtle.importKey('jwk',sig.publicKey,{name:'ECDSA',namedCurve:'P-256'},false,['verify']),okSig=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,Uint8Array.from(atob(sig.value),c=>c.charCodeAt(0)),new TextEncoder().encode(canon(body))),bad=await verifyChain(body.auditLog),fp=await sha256Text(canon({crv:sig.publicKey.crv,kty:sig.publicKey.kty,x:sig.publicKey.x,y:sig.publicKey.y}));
+    out=`${okSig?'✔ Firma válida':'✘ FIRMA NO VÁLIDA: el contenido fue alterado'}<br>${bad?'✘ Cadena rota en la entrada '+bad:'✔ Bitácora íntegra'}<br>Huella de la clave firmante: ${fp}<br>Compárala con la anotada al exportar.`}
+  catch(e){out='✘ No se pudo verificar: '+esc(e.message)}
+  if($('verifyOut'))$('verifyOut').innerHTML=out;
+}
+async function buildReport(){
+  await logQueue;const k=await keys(),{ev,issues}=timelineData();
+  const body={report:'DFIR Multimodal Forensic Intelligence',version:'4.2',generatedAt:new Date().toISOString(),caseId:$('caseId').value.trim(),operator:$('operator').value.trim(),
+    limitations:['Herramienta de triaje: no autentica ni atribuye origen y no detecta contenido sintético.','Las fechas de archivo y metadatos son declaradas y pueden falsificarse.','Bitácora y firma generadas en el navegador: evidencian alteración posterior, no sustituyen un sellado de tiempo ni una firma de identidad.'],
+    hashLists:S.lists.map(({name,type,sha256})=>({name,type,sha256})),
+    evidence:S.files.map(o=>({name:o.name,sizeBytes:o.size,mime:o.mime,signature:o.kind,lastModified:o.modified.toISOString(),ingested:o.ingested,hashes:o.hashes,tag:o.tag,metadata:o.metadata,findings:o.findings,analysis:o.analysis,notes:o.notes.map(({capture,...n})=>n)})),
+    timeline:ev.map(e=>({utc:e.t.toISOString(),source:e.source,item:e.item,text:e.text})),assumedTimeZone:zone(),temporalIssues:issues,auditLog:S.log};
+  const clean=JSON.parse(JSON.stringify(body)),value=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k.privateKey,new TextEncoder().encode(canon(clean))))));
+  return{...clean,signature:{algorithm:'ECDSA P-256 / SHA-256 sobre JSON canónico',publicKey:k.jwk,fingerprint:k.fingerprint,value}};
+}
+function reportHTML(r,files,companion){
+  const table=(head,rows)=>`<table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(x=>`<tr>${x.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+  const fig=(src,cap)=>`<figure><img src="${src}"><figcaption>${esc(cap)}</figcaption></figure>`;
+  return`<!DOCTYPE html><html lang="es"><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline'"><title>Informe ${esc(r.caseId)}</title><style>body{font:12px/1.5 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#111}table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #bbb;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}h2{border-bottom:2px solid #111;margin-top:28px}figure{display:inline-block;margin:6px;max-width:46%;vertical-align:top}img{max-width:100%}h2,h3,figure,tr{break-inside:avoid}</style>
+<h1>Informe de examen digital</h1>${table(['Caso','Operador','Generado (UTC)','Herramienta'],[[r.caseId||'—',r.operator||'—',r.generatedAt,'DFIR v4.2']])}
+<h2>Alcance y limitaciones</h2><ul>${r.limitations.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
+<h2>Resumen</h2>${table(['#','Evidencia','Clasificación','Alertas','SHA-256'],r.evidence.map((e,i)=>[i+1,e.name,e.tag,e.findings.filter(f=>f.level==='warn'||f.level==='err').length,e.hashes?.sha256||'—']))}
+${r.evidence.map((e,i)=>{const o=files[i];return`<h2>${i+1}. ${esc(e.name)}</h2>${table(['Dato','Valor'],[['Tipo detectado',e.signature],['Tamaño (bytes)',e.sizeBytes],['MD5',e.hashes?.md5],['SHA-1',e.hashes?.sha1],['SHA-256',e.hashes?.sha256],['Modificado (declarado)',e.lastModified],['Ingresado',e.ingested],['Clasificación',e.tag]])}
+${mediaKind(o)==='image'?(o.preview?fig(o.preview,'Vista del original (reducida)'):'<p>El navegador no pudo generar una vista de esta imagen.</p>'):''}${Object.entries(o.captures).map(([k,v])=>fig(v,k.startsWith('spectrogram')?'Espectrograma, canal '+k.split('_c')[1]+' (frecuencia vertical, tiempo horizontal)':'Prueba '+k.toUpperCase()+' sobre copia de trabajo')).join('')}${o.frames.map(f=>fig(f.data,'Fotograma '+fmtT(f.time))).join('')}
+<h3>Notas del examinador</h3>${o.notes.length?o.notes.map(n=>`<p><b>${esc(anchorLabel(n.anchor))}</b> · ${esc(n.operator)} · ${esc(n.time)}<br>${esc(n.text)}</p>${n.capture?fig(n.capture,anchorLabel(n.anchor)):''}`).join(''):'<p>Sin notas.</p>'}
+<h3>Hallazgos</h3>${table(['Nivel','Categoría','Descripción','Detalles'],e.findings.map(f=>[f.level,f.category,f.message,Object.keys(f.details||{}).length?JSON.stringify(f.details):'']))}`}).join('')}
+<h2>Cronología</h2>${r.temporalIssues.map(x=>`<p><b>Inconsistencia:</b> ${esc(x)}</p>`).join('')}${table(['UTC','Fuente','Elemento','Evento'],r.timeline.map(e=>[e.utc,e.source,e.item,e.text]))}
+<h2>Bitácora</h2>${table(['#','UTC','Operador','Acción','Evidencia','Hash de entrada'],r.auditLog.map(e=>[e.seq,e.time,e.operator,e.action,e.evidence||'—',e.hash]))}
+<h2>Firma del informe de datos (JSON)</h2><p>La firma ECDSA está en el archivo JSON generado junto con este informe; este HTML no está firmado por sí mismo.</p>${table(['Dato','Valor'],[['Archivo JSON firmado',companion.name],['SHA-256 del JSON',companion.sha256],['Huella de la clave',r.signature.fingerprint]])}<p>Examinador: ______________________ &nbsp; Fecha: ______________</p></html>`;
+}
+async function exportReport(type){
+  if(!S.files.length){say('No hay evidencia para exportar.');return}
+  await ingestQueue;await audit('EXPORTA_INFORME',null,{type});const stamp=new Date().toISOString().replace(/[:.]/g,'-');
+  for(const o of S.files)if(mediaKind(o)==='image'&&!o.preview)try{o.preview=thumb(await loadImage(o.url),900)}catch{}
+  const files=[...S.files],r=await buildReport(),json=JSON.stringify(r,null,2),companion={name:`DFIR_${stamp}.json`,sha256:await sha256Text(json)};
+  download(companion.name,new Blob([json],{type:'application/json'}));
+  let htmlSha;if(type==='html'){const html=reportHTML(r,files,companion);htmlSha=await sha256Text(html);download(`DFIR_${stamp}.html`,new Blob([html],{type:'text/html'}))}
+  await audit('INFORME_GENERADO',null,{type,jsonSha256:companion.sha256,htmlSha256:htmlSha});
+  say(`Informe exportado${htmlSha?' (HTML + JSON; permite las descargas múltiples si el navegador lo pide. Para PDF: abre el HTML e imprime con Ctrl+P / Cmd+P → Guardar como PDF)':''}. Anota aparte → SHA-256 JSON: ${companion.sha256}${htmlSha?' · SHA-256 HTML: '+htmlSha:''} · huella de clave: ${r.signature.fingerprint}`);
+}
+/* ---------- Controles ---------- */
+let busy=false,leaving=false;
+async function task(fn){if(busy){say('Espera a que termine la operación en curso.');return}busy=true;try{await fn()}catch(e){say('Error: '+e.message)}finally{busy=false}}
+function applyView(){const el=$('media');if(!el)return;el.style.transform=`rotate(${S.rotation}deg) scale(${$('zoom').value/100})`;el.style.filter=`contrast(${$('contrast').value}%) brightness(${$('brightness').value}%)`}
+async function runAll(){await ingestQueue;for(const o of S.files){say('Analizando '+o.name);try{const k=mediaKind(o);if(k==='video')await sampleVideo(o,12);else if(k==='audio')await analyzeAudio(o);else if(k==='image')await imageTest(o,'ela')}catch(e){finding(o,'warn','ANÁLISIS','No se pudo analizar el contenido: '+e.message);await audit('ERROR_ANALISIS',o,{error:e.message})}try{await deepScan(o)}catch(e){finding(o,'warn','ESTRUCTURA','Escaneo incompleto: '+e.message)}}renderQueue();renderSide();renderTab();say('Análisis por lotes terminado.')}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('queue').onclick=e=>{const rm=e.target.closest('[data-remove]');if(rm){if(busy){say('Espera a que termine la operación en curso.');return}const o=S.files.find(x=>x.id===rm.dataset.remove);audit('RETIRA_EVIDENCIA',o);URL.revokeObjectURL(o.url);S.files=S.files.filter(x=>x!==o);if(S.selected===o.id){select(S.files[0]?.id||null,false)}else{renderQueue();renderTab();renderSide()}return}const it=e.target.closest('[data-id]');if(it)select(it.dataset.id)};
+['zoom','contrast','brightness'].forEach(id=>$(id).oninput=applyView);$('rotateBtn').onclick=()=>{S.rotation=(S.rotation+90)%360;applyView()};
+$('tagFilter').onchange=renderQueue;$('addBtn').onclick=()=>$('fileInput').click();$('folderBtn').onclick=()=>$('folderInput').click();
+const onPick=(id,fn)=>$(id).onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)fn(f)};
+onPick('fileInput',ingest);onPick('folderInput',ingest);onPick('logInput',f=>task(()=>importLog(f[0])));onPick('listInput',f=>task(()=>loadList(f[0])));onPick('verifyInput',f=>verifyReport(f[0]));
+$('runAllBtn').onclick=()=>task(runAll);$('htmlBtn').onclick=()=>task(()=>exportReport('html'));$('jsonBtn').onclick=()=>task(()=>exportReport('json'));
+$('clearBtn').onclick=()=>{if(busy||!confirm('Se perderán evidencia cargada, notas y bitácora no exportadas. ¿Continuar?'))return;leaving=true;S.files.forEach(o=>URL.revokeObjectURL(o.url));location.reload()};
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length)ingest([...e.dataTransfer.files])});
+addEventListener('beforeunload',e=>{if(S.files.length&&!leaving)e.preventDefault()});
+renderQueue();renderTab();audit('INICIO_SESION',null,{userAgent:navigator.userAgent});
+</script></body></html>
